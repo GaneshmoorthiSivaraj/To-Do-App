@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Doto — Your Day, Organized</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script> 
+</head>
+<body>
+
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">To-Do.</div>
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-num total" id="stat-total">0</div>
+          <div class="stat-label">Total</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num pending" id="stat-pending">0</div>
+          <div class="stat-label">Pending</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num done" id="stat-done">0</div>
+          <div class="stat-label">Done</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <div class="heading-block">
+      <div class="greeting" id="greeting">Good morning ☀️</div>
+      <h1>Make today <span>count.</span></h1>
+      <div class="progress-wrap">
+        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+      <div class="progress-label">
+        <span id="progress-text">0 of 0 tasks complete</span>
+        <span id="progress-pct">0%</span>
+      </div>
+    </div>
+
+    <div class="input-panel">
+      <div class="input-row">
+        <input class="task-input" id="task-input" type="text" placeholder="What needs to be done?" maxlength="120" autocomplete="off"/>
+        <select class="priority-select" id="priority-select">
+          <option value="medium">🟡 Medium</option>
+          <option value="high">🔴 High</option>
+          <option value="low">🟢 Low</option>
+        </select>
+        <button class="add-btn" onclick="addTask()">+ Add</button>
+      </div>
+    </div>
+
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+      <button class="filter-btn" onclick="setFilter('pending', this)">Pending</button>
+      <button class="filter-btn" onclick="setFilter('done', this)">Done</button>
+      <button class="filter-btn" onclick="setFilter('high', this)">🔴 High</button>
+      <button class="filter-btn" onclick="setFilter('medium', this)">🟡 Medium</button>
+      <button class="filter-btn" onclick="setFilter('low', this)">🟢 Low</button>
+    </div>
+
+    <div class="clear-row">
+      <button class="clear-btn" onclick="clearDone()">Clear completed</button>
+    </div>
+
+    <div class="task-list" id="task-list"></div>
+    <div class="empty-state" id="empty-state">
+      <div class="empty-icon">🌿</div>
+      <div class="empty-title">All clear here</div>
+      <div class="empty-sub">Add a task above to get started</div>
+    </div>
+
+  </main>
+
+
+</body>
+</html>
